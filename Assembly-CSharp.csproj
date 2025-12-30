@@ -48,8 +48,9 @@
   <ItemGroup>
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandLeaveRoom.cs" />
     <Compile Include="Assets\Alteruna\Scripts\Examples\ExampleOnlyForLocalAvatar.cs" />
-    <Compile Include="Assets\Script\Player\WebBallMovment.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\CustomRoomInfo.cs" />
+    <Compile Include="Assets\Assests\Low_Poly_Sci-fi_City\Scripts\PeopleTrafficLightGreen.cs" />
+    <Compile Include="Assets\Assests\Low_Poly_Sci-fi_City\Scripts\CarTrafficLightGreen.cs" />
     <Compile Include="Assets\Script\Player\ShootWebHoldDown.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandPrint.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\CreateRoomMenu.cs" />
@@ -65,16 +66,19 @@
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandMove.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandScale.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatSynchronizable.cs" />
+    <Compile Include="Assets\Assests\Low_Poly_Sci-fi_City\Scripts\CarTrafficLightRed.cs" />
     <Compile Include="Assets\Script\Player\PlayerMovementMultiplayer.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandTarget.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\RoomBrowser.cs" />
     <Compile Include="Assets\Alteruna\Scripts\EnsureEventSystem.cs" />
     <Compile Include="Assets\Script\Imported\Dani\GrapplingGun.cs" />
+    <Compile Include="Assets\Assests\Low_Poly_Sci-fi_City\Scripts\PeopleTrafficLightRed.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\RoomBrowserRow.cs" />
     <Compile Include="Assets\Alteruna\Scripts\SingleClientEvent.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandMe.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\MapDescriptions.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\RoomBrowserSortButton.cs" />
+    <Compile Include="Assets\Script\Player\WebBallDamage.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandJoinRoom.cs" />
     <Compile Include="Assets\Alteruna\Scripts\Examples\ExampleSynchronizable.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandSync.cs" />
@@ -90,6 +94,7 @@
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\BaseRoomBrowser.cs" />
     <None Include="Assets\Alteruna\Plugins\Alteruna.Trinity.xml" />
     <None Include="Assets\Alteruna\Resources\RegisteredLicense.txt" />
+    <None Include="Assets\Assests\Low_Poly_Sci-fi_City\Readme.txt" />
     <Reference Include="UnityEngine">
       <HintPath>C:\Program Files\Unity\Hub\Editor\2023.2.20f1\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
     </Reference>

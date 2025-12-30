@@ -36,7 +36,7 @@ namespace Script.Player
 
         private void ShootWeb()
         {
-            _webBall = _spawner.Spawn(indexToSpawn, _camera.transform.position + _camera.transform.forward * 1.5f);
+            _webBall = _spawner.Spawn(indexToSpawn, _camera.transform.position  + _camera.transform.forward * 3f);
             Vector3 forceDirection = _camera.transform.forward * forceMagnitude;
             _webBall.GetComponent<Rigidbody>().AddForce(forceDirection, ForceMode.Impulse);
         }

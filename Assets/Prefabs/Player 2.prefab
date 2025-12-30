@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 3960730931514302225}
   - component: {fileID: 8340358470326500795}
   - component: {fileID: 9222911509500801694}
-  m_Layer: 0
+  - component: {fileID: 8390667791674748836}
+  m_Layer: 7
   m_Name: Player 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -223,6 +224,24 @@ MonoBehaviour:
   slideCounterMovement: 0.2
   jumpForce: 550
   orientation: {fileID: 1886136100038170321}
+--- !u!114 &8390667791674748836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863561042972689521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f6924c95fff5b4b82d8def0d21274f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Multiplayer: {fileID: 0}
+  _uidString: 4302dc12-28a8-44d5-a741-ac1e05169118
+  Reliability: 1
+  LocalMethodBehavior: 1
+  health: 10
+  avatar: {fileID: 2857928243649943899}
 --- !u!1 &1886136100038170321
 GameObject:
   m_ObjectHideFlags: 0
@@ -232,7 +251,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4416521097678769020}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Orientation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -268,7 +287,7 @@ GameObject:
   - component: {fileID: 112284504127581683}
   - component: {fileID: 6696849004319586564}
   - component: {fileID: 6254585724293762572}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Facing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -377,7 +396,7 @@ GameObject:
   - component: {fileID: 5016438445587594739}
   - component: {fileID: 6472586489129524563}
   - component: {fileID: 8428753655058541123}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -609,7 +628,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4872484526911385813}
   - component: {fileID: 7517906537327808517}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Shooting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -644,7 +663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   avatar: {fileID: 2857928243649943899}
-  forceMagnitude: 50
+  forceMagnitude: 200
   indexToSpawn: 0
 --- !u!1 &8494308087324080025
 GameObject:
@@ -655,7 +674,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7957913610360735739}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: slignhoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
