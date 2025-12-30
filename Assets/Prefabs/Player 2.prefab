@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5937706840720332512}
   - component: {fileID: 1165125178559922076}
   - component: {fileID: 2857928243649943899}
-  - component: {fileID: 3960730931514302225}
   - component: {fileID: 8340358470326500795}
   - component: {fileID: 9222911509500801694}
   - component: {fileID: 8390667791674748836}
@@ -138,41 +137,6 @@ MonoBehaviour:
   OnUnpossessed:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &3960730931514302225
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863561042972689521}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1312809854, guid: 0ae8d181602a00248a82f64a684a1c88, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Multiplayer: {fileID: 0}
-  _uidString: 70f82474-802a-4acf-ab55-b313457c9421
-  BucketBehaviors:
-  - Name: Min
-    NetLOD: 0
-    Frequency: -1
-  - Name: Low
-    NetLOD: 1
-    Frequency: 0
-  - Name: Mid
-    NetLOD: 2
-    Frequency: 0
-  - Name: High
-    NetLOD: 3
-    Frequency: 0
-  - Name: Max
-    NetLOD: 4
-    Frequency: 120
-  Reliability: 2
-  UseGlobalPosition: 0
-  OnlySyncFromRoomOwner: 0
-  refreshRate: 30
-  SyncedAxes: 511
 --- !u!54 &8340358470326500795
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -232,20 +196,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1863561042972689521}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6f6924c95fff5b4b82d8def0d21274f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Multiplayer: {fileID: 0}
-  _uidString: 4302dc12-28a8-44d5-a741-ac1e05169118
-  Reliability: 1
-  LocalMethodBehavior: 1
-  health: 10
+  health: 3
+  deathScreen: {fileID: 6564880693378811448, guid: 05da27733eb113e4cb84e9b6951c53ca, type: 3}
   avatar: {fileID: 2857928243649943899}
-  knockbackForce: 10
-  knockbackDuration: 0.2
-  playerRigidbody: {fileID: 699026108023117808}
 --- !u!114 &699026108023117808
 MonoBehaviour:
   m_ObjectHideFlags: 0
