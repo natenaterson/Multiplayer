@@ -1,18 +1,20 @@
-using Alteruna;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace Script.Imported.Dani
 {
-    public class GrapplingGun : AttributesSync
+    public class GrapplingGun : MonoBehaviour
     {
+        /// <summary>
+        ///  Need to make this synchronous so that it shows for multiple people 
+        /// </summary>
         public LineRenderer lr;
-        //public LineRenderer lr;
+        
         private Vector3 _grapplePoint;
         public LayerMask whatIsGrappleable;
         public Transform gunTip, player;
         public Camera playerCamera;
-        private float _maxDistance = 100f;
+        private readonly float _maxDistance = 100f;
         private SpringJoint _joint;
     
         //Alteruna(multiplayer)
@@ -30,7 +32,7 @@ namespace Script.Imported.Dani
         }
 
         //Called after Update
-        private new void LateUpdate() {
+        private void LateUpdate() {
             if (!avatar.IsMe) return;
             DrawRope();
         }

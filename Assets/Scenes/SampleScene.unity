@@ -3865,7 +3865,7 @@ MonoBehaviour:
     Users: 
   _maxPlayers: 10
   AvatarSpawning: 1
-  AvatarPrefab: {fileID: 5119047057869129220, guid: c3609ef173cff39458a7efcddb44e62e, type: 3}
+  AvatarPrefab: {fileID: 2857928243649943899, guid: 5787ab1e3bbf4c14fbb3a1f2852732fa, type: 3}
   AvatarSpawnLocation: {fileID: 782628376}
   SpawnAvatarPerIndex: 0
   AvatarSpawnLocations: []

@@ -1,16 +1,13 @@
 using System;
 using UnityEngine;
 
-namespace Script
+namespace Script.Player
 {
     public class PlayerMovementMultiplayer : MonoBehaviour
     {
         //Camera
         private Camera _playerCamera;
         public float cameraYOffset;
-        
-        //Assignable
-        //public Transform orientation;
 
         //Other
         private Rigidbody _rb;
@@ -53,7 +50,7 @@ namespace Script
         private Alteruna.Avatar _avatar;
         
         //Body
-        public GameObject look;
+        public GameObject orientation;
 
         void Start()
         {
@@ -86,7 +83,7 @@ namespace Script
             if (!_avatar.IsMe) return;
             MyInput();
             Look();
-            look.transform.rotation = new Quaternion(_playerCamera.transform.rotation.x, 0 ,0,0);
+           // look.transform.rotation = new Quaternion(_playerCamera.transform.rotation.x, 0 ,0,0);
         }
 
         /// <summary>
@@ -221,7 +218,7 @@ namespace Script
 
             //Perform the rotations
             _playerCamera.transform.localRotation = Quaternion.Euler(_xRotation, _desiredX, 0);
-            //orientation.transform.localRotation = Quaternion.Euler(0, _desiredX, 0);
+            orientation.transform.localRotation = Quaternion.Euler(0, _desiredX, 0);
         }
 
         private void CounterMovement(float x, float y, Vector2 mag)
