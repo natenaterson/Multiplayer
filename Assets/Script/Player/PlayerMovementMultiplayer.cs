@@ -1,4 +1,5 @@
 using System;
+using Alteruna;
 using UnityEngine;
 
 namespace Script.Player
@@ -10,7 +11,7 @@ namespace Script.Player
         public float cameraYOffset;
 
         //Other
-        private Rigidbody _rb;
+        private RigidbodySynchronizable _rb;
 
         //Rotation and look
         private float _xRotation;
@@ -54,7 +55,7 @@ namespace Script.Player
 
         void Start()
         {
-            _rb = GetComponent<Rigidbody>();
+            _rb = GetComponent<RigidbodySynchronizable>();
             _avatar = GetComponent<Alteruna.Avatar>();
             if (!_avatar.IsMe) return;
             _playerScale = transform.localScale;

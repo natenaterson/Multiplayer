@@ -14,8 +14,8 @@ namespace Script.Imported.Dani
         private Vector3 _grapplePoint;
         public LayerMask whatIsGrappleable;
         public Transform gunTip, player;
-        public Camera playerCamera;
-        private readonly float _maxDistance = 100f;
+        private Camera playerCamera;
+        private readonly float _maxDistance = 250f;
         private SpringJoint _joint;
     
         //Alteruna(multiplayer)
@@ -74,7 +74,7 @@ namespace Script.Imported.Dani
         /// <summary>
         /// Call whenever we want to stop a grapple
         /// </summary>
-        private void StopGrapple() {
+        public void StopGrapple() {
             lr.positionCount = 0;
             Destroy(_joint);
         }

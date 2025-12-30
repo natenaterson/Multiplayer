@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 8340358470326500795}
   - component: {fileID: 9222911509500801694}
   - component: {fileID: 8390667791674748836}
+  - component: {fileID: 699026108023117808}
   m_Layer: 7
   m_Name: Player 2
   m_TagString: Untagged
@@ -219,7 +220,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   counterMovement: 0.175
-  maxSlopeAngle: 35
+  maxSlopeAngle: 180
   slideForce: 400
   slideCounterMovement: 0.2
   jumpForce: 550
@@ -242,6 +243,46 @@ MonoBehaviour:
   LocalMethodBehavior: 1
   health: 10
   avatar: {fileID: 2857928243649943899}
+  knockbackForce: 10
+  knockbackDuration: 0.2
+  playerRigidbody: {fileID: 699026108023117808}
+--- !u!114 &699026108023117808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863561042972689521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1576325847, guid: 0ae8d181602a00248a82f64a684a1c88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Multiplayer: {fileID: 0}
+  _uidString: 75b2f8c7-98b5-4e9b-a9b9-bd65154ced01
+  BucketBehaviors:
+  - Name: Min
+    NetLOD: 0
+    Frequency: -1
+  - Name: Low
+    NetLOD: 1
+    Frequency: 10
+  - Name: Mid
+    NetLOD: 2
+    Frequency: 30
+  - Name: High
+    NetLOD: 3
+    Frequency: 50
+  - Name: Max
+    NetLOD: 4
+    Frequency: 120
+  Reliability: 2
+  SyncEveryNUpdates: 10
+  FullSyncEveryNSync: 4
+  SendData: 1
+  ApplyAsTransform: 0
+  AllowCollisionToAssumeOwner: 1
+  Rigidbody: {fileID: 8340358470326500795}
 --- !u!1 &1886136100038170321
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,7 +657,6 @@ MonoBehaviour:
     m_Bits: 64
   gunTip: {fileID: 7957913610360735739}
   player: {fileID: 1627587328078616514}
-  playerCamera: {fileID: 0}
   avatar: {fileID: 2857928243649943899}
 --- !u!1 &8151555903624568746
 GameObject:

@@ -17,6 +17,7 @@ namespace Script.Player
         {
             if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
             {
+                //collision.gameObject.GetComponent<PlayerHealth>().TakeDamage(damage, gameObject.transform.forward);
                 collision.gameObject.GetComponent<PlayerHealth>().TakeDamage(damage);
             }
             _spawner.Despawn(gameObject);
