@@ -133,7 +133,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -159,7 +159,7 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.1
+    widthMultiplier: 0.05
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -205,8 +205,8 @@ LineRenderer:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-    numCornerVertices: 0
-    numCapVertices: 0
+    numCornerVertices: 10
+    numCapVertices: 10
     alignment: 0
     textureMode: 0
     textureScale: {x: 1, y: 1}
@@ -228,11 +228,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ac819c5ae2fefe468c5795323254f42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _lr: {fileID: 958738861264653138}
   whatIsGrappleable:
     serializedVersion: 2
     m_Bits: 64
   gunTip: {fileID: 866327850364342785}
   player: {fileID: 3553905764574942100}
+  _camera: {fileID: 0}
+  _avatar: {fileID: 5119047057869129220}
 --- !u!1 &3884516043649217292
 GameObject:
   m_ObjectHideFlags: 0
