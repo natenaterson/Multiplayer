@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -20,9 +21,14 @@ namespace Script.Imported.Dani
         //Alteruna(multiplayer)
         [FormerlySerializedAs("_avatar")] public Alteruna.Avatar avatar;
 
-        private void Update() {
+        private void Start()
+        {
             if (!avatar.IsMe) return;
             playerCamera = Camera.main;
+        }
+
+        private void Update() {
+            if (!avatar.IsMe) return;
             if (Input.GetMouseButtonDown(0)) {
                 StartGrapple();
             }

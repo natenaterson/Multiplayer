@@ -48,7 +48,9 @@
   <ItemGroup>
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandLeaveRoom.cs" />
     <Compile Include="Assets\Alteruna\Scripts\Examples\ExampleOnlyForLocalAvatar.cs" />
+    <Compile Include="Assets\Script\Player\WebBallMovment.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\CustomRoomInfo.cs" />
+    <Compile Include="Assets\Script\Player\ShootWebHoldDown.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandPrint.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\CreateRoomMenu.cs" />
     <Compile Include="Assets\Alteruna\Scripts\Examples\ExampleAttributeRpc.cs" />
@@ -84,6 +86,7 @@
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandUid.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandRotate.cs" />
     <Compile Include="Assets\Alteruna\Scripts\Examples\ExampleOnlyRunForLowestIndex.cs" />
+    <Compile Include="Assets\Script\Player\PlayerHealth.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\BaseRoomBrowser.cs" />
     <None Include="Assets\Alteruna\Plugins\Alteruna.Trinity.xml" />
     <None Include="Assets\Alteruna\Resources\RegisteredLicense.txt" />
