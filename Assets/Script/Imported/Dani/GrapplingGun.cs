@@ -1,32 +1,25 @@
+using Alteruna;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Script.Imported.Dani
 {
-    public class GrapplingGun : MonoBehaviour {
+    public class GrapplingGun : AttributesSync {
 
-        public LineRenderer _lr;
+        [SynchronizableField] public LineRenderer lr;
         private Vector3 _grapplePoint;
         public LayerMask whatIsGrappleable;
         public Transform gunTip, player;
-        public Camera _camera;
+        public Camera playerCamera;
         private float _maxDistance = 100f;
         private SpringJoint _joint;
     
         //Alteruna(multiplayer)
-        public Alteruna.Avatar _avatar;
-
-        private void Awake() {
-            //_avatar =  transform.GetComponentInParent<Alteruna.Avatar>();
-            Debug.Log("avatar exist is " + (_avatar is null));
-            if (!_avatar.IsMe) return;
-            Debug.Log("is the correct avatar");
-            //_lr = GetComponent<LineRenderer>();
-            //_camera =  Camera.main;
-        }
+        [FormerlySerializedAs("_avatar")] public Alteruna.Avatar avatar;
 
         private void Update() {
-            if (!_avatar.IsMe) return;
-            _camera = Camera.main;
+            if (!avatar.IsMe) return;
+            playerCamera = Camera.main;
             if (Input.GetMouseButtonDown(0)) {
                 StartGrapple();
             }
@@ -37,36 +30,35 @@ namespace Script.Imported.Dani
 
         //Called after Update
         private void LateUpdate() {
-            if (!_avatar.IsMe) return;
+            if (!avatar.IsMe) return;
             DrawRope();
         }
 
         /// <summary>
         /// Call whenever we want to start a grapple
         /// </summary>
-        private void StartGrapple() {
-            RaycastHit hit;
-            if (_camera is null) Debug.Log("no camera");
-            if (Physics.Raycast(_camera.transform.position, _camera.transform.forward, out hit, _maxDistance, whatIsGrappleable)) {
-                _grapplePoint = hit.point;
-                _joint = player.gameObject.AddComponent<SpringJoint>();
-                _joint.autoConfigureConnectedAnchor = false;
-                _joint.connectedAnchor = _grapplePoint;
+        private void StartGrapple()
+        {
+            if (!Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out var hit,
+                    _maxDistance, whatIsGrappleable)) return;
+            _grapplePoint = hit.point;
+            _joint = player.gameObject.AddComponent<SpringJoint>();
+            _joint.autoConfigureConnectedAnchor = false;
+            _joint.connectedAnchor = _grapplePoint;
 
-                float distanceFromPoint = Vector3.Distance(player.position, _grapplePoint);
+            float distanceFromPoint = Vector3.Distance(player.position, _grapplePoint);
 
-                //The distance grapple will try to keep from grapple point. 
-                _joint.maxDistance = distanceFromPoint * 0.8f;
-                _joint.minDistance = distanceFromPoint * 0.25f;
+            //The distance grapple will try to keep from grapple point. 
+            _joint.maxDistance = distanceFromPoint * 0.8f;
+            _joint.minDistance = distanceFromPoint * 0.25f;
 
-                //Adjust these values to fit your game.
-                _joint.spring = 4.5f;
-                _joint.damper = 7f;
-                _joint.massScale = 4.5f;
+            //Adjust these values to fit your game.
+            _joint.spring = 1f;
+            _joint.damper = 1f;
+            _joint.massScale = 4.5f;
 
-                _lr.positionCount = 2;
-                _currentGrapplePosition = gunTip.position;
-            }
+            lr.positionCount = 2;
+            _currentGrapplePosition = gunTip.position;
         }
 
 
@@ -74,7 +66,7 @@ namespace Script.Imported.Dani
         /// Call whenever we want to stop a grapple
         /// </summary>
         private void StopGrapple() {
-            _lr.positionCount = 0;
+            lr.positionCount = 0;
             Destroy(_joint);
         }
 
@@ -86,8 +78,8 @@ namespace Script.Imported.Dani
 
             _currentGrapplePosition = Vector3.Lerp(_currentGrapplePosition, _grapplePoint, Time.deltaTime * 8f);
         
-            _lr.SetPosition(0, gunTip.position);
-            _lr.SetPosition(1, _currentGrapplePosition);
+            lr.SetPosition(0, gunTip.position);
+            lr.SetPosition(1, _currentGrapplePosition);
         }
 
         public bool IsGrappling() {
