@@ -452,7 +452,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraYOffset: 0.5
-  orientation: {fileID: 7879985083391329182}
   moveSpeed: 4500
   maxSpeed: 20
   grounded: 0
@@ -464,6 +463,7 @@ MonoBehaviour:
   slideForce: 400
   slideCounterMovement: 0.2
   jumpForce: 550
+  look: {fileID: 4430082306065404122}
 --- !u!1 &4430082306065404122
 GameObject:
   m_ObjectHideFlags: 0

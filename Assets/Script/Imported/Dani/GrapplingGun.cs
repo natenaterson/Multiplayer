@@ -4,9 +4,10 @@ using UnityEngine.Serialization;
 
 namespace Script.Imported.Dani
 {
-    public class GrapplingGun : AttributesSync {
-
-        [SynchronizableField] public LineRenderer lr;
+    public class GrapplingGun : AttributesSync
+    {
+        public LineRenderer lr;
+        //public LineRenderer lr;
         private Vector3 _grapplePoint;
         public LayerMask whatIsGrappleable;
         public Transform gunTip, player;
@@ -29,7 +30,7 @@ namespace Script.Imported.Dani
         }
 
         //Called after Update
-        private void LateUpdate() {
+        private new void LateUpdate() {
             if (!avatar.IsMe) return;
             DrawRope();
         }
@@ -53,8 +54,8 @@ namespace Script.Imported.Dani
             _joint.minDistance = distanceFromPoint * 0.25f;
 
             //Adjust these values to fit your game.
-            _joint.spring = 1f;
-            _joint.damper = 1f;
+            _joint.spring = 10f;
+            _joint.damper = 10f;
             _joint.massScale = 4.5f;
 
             lr.positionCount = 2;

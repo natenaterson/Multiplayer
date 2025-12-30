@@ -10,7 +10,7 @@ namespace Script
         public float cameraYOffset;
         
         //Assignable
-        public Transform orientation;
+        //public Transform orientation;
 
         //Other
         private Rigidbody _rb;
@@ -51,6 +51,9 @@ namespace Script
 
         //Alteruna(multiplayer)
         private Alteruna.Avatar _avatar;
+        
+        //Body
+        public GameObject look;
 
         void Start()
         {
@@ -83,6 +86,7 @@ namespace Script
             if (!_avatar.IsMe) return;
             MyInput();
             Look();
+            look.transform.rotation = new Quaternion(_playerCamera.transform.rotation.x, 0 ,0,0);
         }
 
         /// <summary>
@@ -100,6 +104,10 @@ namespace Script
                 StartCrouch();
             if (Input.GetKeyUp(KeyCode.LeftControl))
                 StopCrouch();
+            
+            //Unlock click
+            if(Input.GetKey(KeyCode.Escape))
+                Cursor.lockState = CursorLockMode.None;
         }
 
         private void StartCrouch()
