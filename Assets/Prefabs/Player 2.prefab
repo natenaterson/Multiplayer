@@ -615,6 +615,9 @@ MonoBehaviour:
     m_Bits: 320
   gunTip: {fileID: 7957913610360735739}
   player: {fileID: 1627587328078616514}
+  playerMovementMultiplayer: {fileID: 9222911509500801694}
+  playerRigidbody: {fileID: 699026108023117808}
+  jumpForce: 2000
   avatar: {fileID: 2857928243649943899}
 --- !u!1 &8151555903624568746
 GameObject:

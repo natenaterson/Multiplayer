@@ -52,6 +52,9 @@ namespace Script.Player
         
         //Body
         public GameObject orientation;
+        
+        //Universal Force multiplayer
+        public float universalForce = 1;
 
         void Start()
         {
@@ -130,7 +133,7 @@ namespace Script.Player
         private void Movement()
         {
             //Extra gravity
-            _rb.AddForce(Vector3.down * (Time.deltaTime * 10));
+            _rb.AddForce(Vector3.down * (Time.deltaTime * 10 * universalForce));
 
             //Find actual velocity relative to where player is looking
             Vector2 mag = FindVelRelativeToLook();
@@ -148,7 +151,7 @@ namespace Script.Player
             //If sliding down a ramp, add force down so player stays grounded and also builds speed
             if (_crouching && grounded && _readyToJump)
             {
-                _rb.AddForce(Vector3.down * (Time.deltaTime * 3000));
+                _rb.AddForce(Vector3.down * (Time.deltaTime * 3000 * universalForce));
                 return;
             }
 
@@ -172,8 +175,8 @@ namespace Script.Player
             if (grounded && _crouching) multiplierV = 0f;
 
             //Apply forces to move player
-            _rb.AddForce(_playerCamera.transform.forward * (_y * moveSpeed * Time.deltaTime * multiplier * multiplierV));
-            _rb.AddForce(_playerCamera.transform.right * (_x * moveSpeed * Time.deltaTime * multiplier));
+            _rb.AddForce(_playerCamera.transform.forward * (_y * moveSpeed * Time.deltaTime * multiplier * multiplierV * universalForce));
+            _rb.AddForce(_playerCamera.transform.right * (_x * moveSpeed * Time.deltaTime * multiplier * universalForce));
         }
 
         private void Jump()

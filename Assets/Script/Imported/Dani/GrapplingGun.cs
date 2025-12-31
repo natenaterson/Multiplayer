@@ -1,4 +1,5 @@
-using System;
+using Alteruna;
+using Script.Player;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -11,12 +12,21 @@ namespace Script.Imported.Dani
         /// </summary>
         public LineRenderer lr;
         
+        // Grappling variables
         private Vector3 _grapplePoint;
         public LayerMask whatIsGrappleable;
         public Transform gunTip, player;
-        private Camera playerCamera;
+        private Camera _playerCamera;
         private readonly float _maxDistance = 250f;
         private SpringJoint _joint;
+        
+        //Variables for jumping
+        public PlayerMovementMultiplayer playerMovementMultiplayer;
+        public RigidbodySynchronizable playerRigidbody;
+        private bool _isGrappling;
+        private readonly Vector3 _normalVector = Vector3.up;
+        public float jumpForce = 550f;
+        public float playerMovementChange = 0.25f;
     
         //Alteruna(multiplayer)
         [FormerlySerializedAs("_avatar")] public Alteruna.Avatar avatar;
@@ -24,16 +34,21 @@ namespace Script.Imported.Dani
         private void Start()
         {
             if (!avatar.IsMe) return;
-            playerCamera = Camera.main;
+            _playerCamera = Camera.main;
         }
 
         private void Update() {
             if (!avatar.IsMe) return;
             if (Input.GetMouseButtonDown(0)) {
                 StartGrapple();
+                playerMovementMultiplayer.universalForce = playerMovementChange;
             }
             else if (Input.GetMouseButtonUp(0)) {
                 StopGrapple();
+            }
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                Jump();
             }
         }
 
@@ -48,8 +63,9 @@ namespace Script.Imported.Dani
         /// </summary>
         private void StartGrapple()
         {
-            if (!Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out var hit,
+            if (!Physics.Raycast(_playerCamera.transform.position, _playerCamera.transform.forward, out var hit,
                     _maxDistance, whatIsGrappleable)) return;
+            _isGrappling = true;
             _grapplePoint = hit.point;
             _joint = player.gameObject.AddComponent<SpringJoint>();
             _joint.autoConfigureConnectedAnchor = false;
@@ -74,7 +90,9 @@ namespace Script.Imported.Dani
         /// <summary>
         /// Call whenever we want to stop a grapple
         /// </summary>
-        public void StopGrapple() {
+        private void StopGrapple() {
+            playerMovementMultiplayer.universalForce = 1;
+            _isGrappling = false;
             lr.positionCount = 0;
             Destroy(_joint);
         }
@@ -97,6 +115,24 @@ namespace Script.Imported.Dani
 
         public Vector3 GetGrapplePoint() {
             return _grapplePoint;
+        }
+
+        private void Jump()
+        {
+            if (_isGrappling && playerRigidbody.transform.position.y < _grapplePoint.y)
+            {
+                StopGrapple();
+                //Add jump forces
+                playerRigidbody.AddForce(Vector2.up * (jumpForce * 1.5f));
+                playerRigidbody.AddForce(_normalVector * (jumpForce * 0.5f));
+
+                //If jumping while falling, reset y velocity.
+                Vector3 vel = playerRigidbody.velocity;
+                if (playerRigidbody.velocity.y < 0.5f)
+                    playerRigidbody.velocity = new Vector3(vel.x, 0, vel.z);
+                else if (playerRigidbody.velocity.y > 0)
+                    playerRigidbody.velocity = new Vector3(vel.x, vel.y / 2, vel.z);
+            }
         }
     }
 }
