@@ -612,7 +612,7 @@ MonoBehaviour:
   lr: {fileID: 6472586489129524563}
   whatIsGrappleable:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 320
   gunTip: {fileID: 7957913610360735739}
   player: {fileID: 1627587328078616514}
   avatar: {fileID: 2857928243649943899}

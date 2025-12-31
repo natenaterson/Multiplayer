@@ -49,6 +49,7 @@
     <Compile Include="Assets\Alteruna\Prefabs\TextChat\TextChatCommands\CommandLeaveRoom.cs" />
     <Compile Include="Assets\Alteruna\Scripts\Examples\ExampleOnlyForLocalAvatar.cs" />
     <Compile Include="Assets\Alteruna\Prefabs\RoomBrowser\Scripts\CustomRoomInfo.cs" />
+    <Compile Include="Assets\Script\Target\TargetColor.cs" />
     <Compile Include="Assets\Assests\Low_Poly_Sci-fi_City\Scripts\PeopleTrafficLightGreen.cs" />
     <Compile Include="Assets\Assests\Low_Poly_Sci-fi_City\Scripts\CarTrafficLightGreen.cs" />
     <Compile Include="Assets\Script\Player\ShootWebHoldDown.cs" />
