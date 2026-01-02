@@ -11,7 +11,7 @@ namespace Script.Player
         public float cameraYOffset;
 
         //Other
-        private RigidbodySynchronizable _rb;
+        private Rigidbody _rb;
 
         //Rotation and look
         private float _xRotation;
@@ -58,7 +58,7 @@ namespace Script.Player
 
         void Start()
         {
-            _rb = GetComponent<RigidbodySynchronizable>();
+            _rb = GetComponent<Rigidbody>();
             _avatar = GetComponent<Alteruna.Avatar>();
             if (!_avatar.IsMe) return;
             _playerScale = transform.localScale;

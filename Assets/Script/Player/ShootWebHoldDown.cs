@@ -38,7 +38,7 @@ namespace Script.Player
         {
             _webBall = _spawner.Spawn(indexToSpawn, _camera.transform.position  + _camera.transform.forward * 3f);
             Vector3 forceDirection = _camera.transform.forward * forceMagnitude;
-            _webBall.GetComponent<Rigidbody>().AddForce(forceDirection, ForceMode.Impulse);
+            _webBall.GetComponent<RigidbodySynchronizable>().AddForce(forceDirection, ForceMode.Impulse);
         }
     }
 }

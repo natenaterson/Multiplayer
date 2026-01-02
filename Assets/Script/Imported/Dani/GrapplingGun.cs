@@ -19,6 +19,7 @@ namespace Script.Imported.Dani
         private Camera _playerCamera;
         private readonly float _maxDistance = 250f;
         private SpringJoint _joint;
+        private Vector3 _currentGrapplePosition;
         
         //Variables for jumping
         public PlayerMovementMultiplayer playerMovementMultiplayer;
@@ -96,8 +97,6 @@ namespace Script.Imported.Dani
             lr.positionCount = 0;
             Destroy(_joint);
         }
-
-        private Vector3 _currentGrapplePosition;
     
         private void DrawRope() {
             //If not grappling, don't draw rope
